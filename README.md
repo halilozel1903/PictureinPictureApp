@@ -4,7 +4,9 @@
 
 Plays a video in your own player and moves it into the floating window of Picture in Picture. Written in SwiftUI with AVKit.
 
-<!-- shots -->
+| In the app | Picture in Picture |
+| :---: | :---: |
+| <img src="docs/screenshots/inline.png" width="220" alt="In the app"> | <img src="docs/screenshots/floating.png" width="220" alt="Picture in Picture"> |
 
 ## How it works
 
