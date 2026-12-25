@@ -4,5 +4,5 @@ DerivedData/
 xcuserdata/
 *.xcuserstate
 Secrets.xcconfig
-screenshots/
+/screenshots/
 .github/ui-tests/UITests.xcodeproj/
