@@ -1,70 +1,35 @@
-# Picture in Picture App 📸
+# Picture in Picture App
 
-A controller that responds to user-initiated Picture in Picture playback of video in a floating, resizable window.
+[![CI](https://github.com/halilozel1903/PictureinPictureApp/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/PictureinPictureApp/actions/workflows/ci.yml)
 
-![Screenshot](ipad.jpg)
+Plays a video in your own player and moves it into the floating window of Picture in Picture. Written in SwiftUI with AVKit.
 
-## Working with Picture in Picture (iOS) 👨🏻‍💻
+<!-- shots -->
 
-Picture in Picture (PiP) playback was introduced in iOS 9. It lets iPad users play video in a moveable, resizable window that floats over the apps onscreen. It brings a new level of multitasking capabilities to the iPad, enabling users to continue playback while performing other activities on their devices. This feature is found in Apple’s built-in video playback apps, and is available to your apps through the AVKit framework. <br>
+## How it works
 
-Applications that support PiP playback present a small button in the lower-right corner of the video playback window. Tapping this button minimizes the video display to a small floating window, letting the user perform other activities in the primary application or even in another application.
+- [`Player.swift`](PictureinPictureApp/Player.swift) connects an `AVPictureInPictureController` to the `AVPlayerLayer` that shows the video. It waits until `isPictureInPicturePossible` is true.
+- The audio session uses the playback category, and `UIBackgroundModes` has `audio`. Picture in Picture does not start without both.
+- `canStartPictureInPictureAutomaticallyFromInline` starts it when the user goes to the Home Screen while the video plays.
+- [`PlayerScreen.swift`](PictureinPictureApp/PlayerScreen.swift) puts the layer in SwiftUI with a `UIViewRepresentable`.
 
+If you don't need your own controls, use `AVPlayerViewController`. It has a Picture in Picture button already.
 
-## Application Demo 📱
+The simulator supports Picture in Picture only on the iPad. On a real iPhone it works since iOS 14.
 
-![Screenshot](picture1.png)
+## Build
 
-![Screenshot](pic2.png)
+Open `PictureinPictureApp.xcodeproj` in Xcode 27 and run the app on iOS 17 or later. There are no dependencies.
 
-![Screenshot](pic3.png)
+## Read more
 
-![Screenshot](pic4.png)
+- [How to use Picture in Picture (PiP) in Swift](https://medium.com/@halilozel1903/how-to-use-picture-in-picture-pip-in-swift-585a59f6cc8c), a blog post about the first version of this app
+- [Adopting Picture in Picture in a custom player](https://developer.apple.com/documentation/avkit/adopting_picture_in_picture_in_a_custom_player)
 
-![Screenshot](pic5.png)
+## Support
 
+If this project helps you, you can [buy me a coffee](https://www.buymeacoffee.com/halilozel1903).
 
-## Blog Post 📋
+## License
 
-- [How to use Picture in Picture (PiP) in Swift](https://medium.com/@halilozel1903/how-to-use-picture-in-picture-pip-in-swift-585a59f6cc8c)
-
-## Resources 📚
-
-- [Swift Video Tutorial](https://www.youtube.com/watch?v=PNCtRRusgDA) <br>
-
-- [Using AVKit Platform Features](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/MediaPlaybackGuide/Contents/Resources/en.lproj/UsingAVKitPlatformFeatures/UsingAVKitPlatformFeatures.html#//apple_ref/doc/uid/TP40016757-CH5-SW3) <br>
-
-- [Adopting Picture in Picture](https://developer.apple.com/documentation/avkit/adopting_picture_in_picture_in_a_custom_player)
-
-## Donation 💸
-
-If this project help 💁 you, you can give me a cup of coffee. ☕
-
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/halilozel1903)
-
-
-## License ℹ️
-```
-MIT License
-
-Copyright (c) 2023 Halil OZEL
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
+[MIT](LICENSE). The video is [Tears of Steel](https://mango.blender.org), (CC) Blender Foundation, licensed under CC BY 3.0. The app streams it and does not include it.
